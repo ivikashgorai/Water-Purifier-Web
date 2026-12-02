@@ -766,6 +766,11 @@ export default function App() {
                                 <Check className="h-3 w-3" /> {order.paymentId}
                               </span>
                             )}
+                            {Number(order.walletCreditUsed) > 0 && (
+                              <span className="inline-flex items-center gap-1 rounded-full border border-[#FDE68A] bg-[#FEF3C7] px-2.5 py-0.5 text-[10px] font-bold text-[#B45309]">
+                                Wallet -{formatCurrency(order.walletCreditUsed)}
+                              </span>
+                            )}
                             {contact.fcmToken && (
                               <span className="inline-flex items-center gap-1 rounded-full border border-[#A5F3FC] bg-[#ECFEFF] px-2 py-0.5 text-[10px] font-bold text-[#0E7490]">
                                 <Bell className="h-3 w-3" /> Push Ready
@@ -968,6 +973,11 @@ export default function App() {
                           {dealer.fcmToken && (
                             <span className="inline-flex items-center gap-1 rounded-full border border-[#A5F3FC] bg-[#ECFEFF] px-2 py-0.5 text-[10px] font-bold text-[#0E7490]">
                               <Bell className="h-3 w-3" /> Push Ready
+                            </span>
+                          )}
+                          {(dealer.referralCode || Number(dealer.referralCredits) > 0) && (
+                            <span className="inline-flex items-center gap-1 rounded-full border border-[#E5EAF0] bg-[#F6F8FA] px-2 py-0.5 font-mono text-[10px] font-bold text-[#0F2942]">
+                              {dealer.referralCode || "REF"} · ₹{Number(dealer.referralCredits) || 0}
                             </span>
                           )}
                         </div>
