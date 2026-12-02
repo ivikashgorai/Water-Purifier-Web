@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AquaPure Admin Panel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <style>
+      @keyframes fadeSlideIn {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes toastSlideIn {
+        from {
+          opacity: 0;
+          transform: translateY(14px) scale(0.96);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+      .animate-fade-slide {
+        animation: fadeSlideIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      .animate-toast-in {
+        animation: toastSlideIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+    </style>
+  </head>
+  <body class="bg-[#F6F8FA] text-[#0F172A] antialiased selection:bg-[#E0F2FE] selection:text-[#0F2942]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
